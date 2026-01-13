@@ -1,0 +1,12 @@
+{
+  "name": "polaris-web-components-demo",
+  "private": true,
+  "version": "1.0.0",
+  "license": "UNLICENSED",
+  "type": "module",
+  "dependencies": {
+    "@shopify/ui-extensions": "2025.10.11",
+    "preact": "^10.28.2"
+  }
+}
+

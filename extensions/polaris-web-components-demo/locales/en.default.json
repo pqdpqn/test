@@ -1,0 +1,8 @@
+{
+  "title": "Polaris Web Components demo",
+  "subtitle": "This UI is rendered using <s-*> components.",
+  "toggleLabel": "Enable notes",
+  "notesLabel": "Notes",
+  "notesHelp": "Saved to a checkout metafield on blur."
+}
+
