@@ -24,14 +24,14 @@ function Extension() {
     key: metafieldKey,
   });
 
-  const initialNotes = useMemo(() => notesMetafield?.value ?? '', [notesMetafield?.value]);
+  const initialNotes = useMemo(() => String(notesMetafield?.value ?? ''), [notesMetafield?.value]);
   const [enabled, setEnabled] = useState(Boolean(initialNotes));
   const [notes, setNotes] = useState(initialNotes);
 
   return (
     <s-stack gap="base">
-      <s-text variant="headingLg">{translate('title')}</s-text>
-      <s-text tone="subdued">{translate('subtitle')}</s-text>
+      <s-text>{translate('title')}</s-text>
+      <s-text>{translate('subtitle')}</s-text>
 
       <s-divider />
 
@@ -43,7 +43,7 @@ function Extension() {
             label={translate('notesLabel')}
             rows={3}
             value={notes}
-            onChange={(event) => setNotes(event.target.value)}
+            onChange={(/** @type {any} */ event) => setNotes(event.target.value)}
             onBlur={() => {
               applyMetafieldChange({
                 type: 'updateMetafield',
@@ -54,14 +54,13 @@ function Extension() {
               });
             }}
           />
-          <s-text tone="subdued">{translate('notesHelp')}</s-text>
+          <s-text>{translate('notesHelp')}</s-text>
         </s-stack>
       ) : null}
 
       <s-banner tone="info">
         <s-text>
-          提示：这些 <s-code>&lt;s-*&gt;</s-code> 组件只在 Shopify UI Extensions 运行时可用，不是普通网页可直接使用的通用 Web
-          Components。
+          提示：这些 &lt;s-*&gt; 组件只在 Shopify UI Extensions 运行时可用，不是普通网页可直接使用的通用 Web Components。
         </s-text>
       </s-banner>
     </s-stack>
