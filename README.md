@@ -1,6 +1,6 @@
 # YMQ Modal 关闭时暂停视频
 
-监听动态生成的 `.ymq_modal__close`（及 `[data-ymqmodal-close]`）点击，在弹窗关闭时暂停其中的 YouTube / HTML5 视频。
+监听动态生成的 `.ymq_modal__close`（及 `[data-ymqmodal-close]`）点击，在弹窗关闭时暂停其中的 YouTube 视频。
 
 ## 用法
 
@@ -10,13 +10,7 @@
 <script src="js/ymq-modal-video-pause.js"></script>
 ```
 
-脚本会自动通过**事件委托**绑定，无需在每次动态插入弹窗后再手动绑定。
-
-也可手动调用：
-
-```js
-YmqModalVideoPause.pauseVideosInModal(modalElement);
-```
+脚本通过**事件委托**自动绑定，动态插入弹窗后无需再手动绑定。
 
 ## 要求
 
