@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>YMQ Modal 关闭暂停视频 Demo</title>
+    <link rel="stylesheet" href="../css/ymq-modal-video.css" />
     <style>
       :root {
         --bg: #1a1f24;
@@ -103,21 +104,6 @@
       .ymq_modal__close::after {
         transform: translate(-50%, -50%) rotate(-45deg);
       }
-      .ymq_modal__content {
-        padding: 0 16px 16px;
-      }
-      #video-wrap {
-        position: relative;
-        width: 100%;
-        padding-top: 56.25%;
-      }
-      #video-wrap iframe {
-        position: absolute;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-        border: 0;
-      }
     </style>
   </head>
   <body>
@@ -153,7 +139,7 @@
             '      </header>' +
             '      <main class="ymq_modal__content">' +
             '        <div id="video-wrap">' +
-            '          <iframe src="https://www.youtube.com/embed/bJbLRLyFqd4?enablejsapi=1" width="560" height="314" allowfullscreen></iframe>' +
+            '          <iframe src="https://www.youtube.com/embed/bJbLRLyFqd4?enablejsapi=1" allowfullscreen></iframe>' +
             '        </div>' +
             '      </main>' +
             '    </div>' +

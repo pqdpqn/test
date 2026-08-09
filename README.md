@@ -4,10 +4,35 @@
 
 ## 用法
 
-页面底部引入即可：
+引入样式（视频占满 modal 宽，高度 16:9 自适应）与脚本：
 
 ```html
+<link rel="stylesheet" href="css/ymq-modal-video.css" />
 <script src="js/ymq-modal-video-pause.js"></script>
+```
+
+### 视频铺满样式
+
+```css
+.ymq_modal__content { padding: 0; }
+
+#video-wrap {
+  position: relative;
+  width: 100%;
+  height: 0;
+  padding-top: 56.25%; /* 16:9 */
+  overflow: hidden;
+}
+
+#video-wrap iframe {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
 ```
 
 或直接内联：
