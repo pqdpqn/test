@@ -1,6 +1,6 @@
 # YMQ Modal 关闭时暂停视频
 
-监听动态生成的 `.ymq_modal__close`（及 `[data-ymqmodal-close]`）点击，在弹窗关闭时暂停其中的 YouTube 视频。
+监听动态生成的 `.ymq_modal__close` 点击，在弹窗关闭时暂停其中的 YouTube 视频。
 
 ## 用法
 
@@ -16,7 +16,7 @@
 
 - YouTube iframe 需带 `enablejsapi=1`，例如：
   `https://www.youtube.com/embed/VIDEO_ID?enablejsapi=1`
-- 关闭按钮使用 `.ymq_modal__close` 或 `data-ymqmodal-close`
+- 关闭按钮使用 `.ymq_modal__close`
 
 ## Demo
 
