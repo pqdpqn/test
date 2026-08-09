@@ -1,23 +1,62 @@
-# YMQ Modal 关闭时暂停视频
+# YMQ Modal 关闭时暂停视频（传统 H5）
 
-监听动态生成的 `.ymq_modal__close` 点击，在弹窗关闭时暂停其中的 YouTube 视频。
+纯原生 JS，无依赖、无构建。监听动态生成的 `.ymq_modal__close` 点击，关闭时暂停弹窗内 YouTube 视频。
 
 ## 用法
 
-在页面中引入：
+页面底部引入即可：
 
 ```html
 <script src="js/ymq-modal-video-pause.js"></script>
 ```
 
-脚本通过**事件委托**自动绑定，动态插入弹窗后无需再手动绑定。
+或直接内联：
+
+```html
+<script>
+(function () {
+  function closest(el, selector) {
+    if (!el) return null;
+    if (el.closest) return el.closest(selector);
+    while (el && el.nodeType === 1) {
+      if (el.matches ? el.matches(selector) : el.msMatchesSelector && el.msMatchesSelector(selector)) {
+        return el;
+      }
+      el = el.parentElement || el.parentNode;
+    }
+    return null;
+  }
+
+  function pauseYoutube(iframe) {
+    if (!iframe || !iframe.contentWindow) return;
+    try {
+      iframe.contentWindow.postMessage(
+        JSON.stringify({ event: 'command', func: 'pauseVideo', args: [] }),
+        '*'
+      );
+    } catch (e) {}
+  }
+
+  document.addEventListener('click', function (e) {
+    var closeBtn = closest(e.target || e.srcElement, '.ymq_modal__close');
+    if (!closeBtn) return;
+    var modal = closest(closeBtn, '.ymqmodal-slide') || closest(closeBtn, '.ymq_modal__container');
+    if (!modal) return;
+    var iframes = modal.querySelectorAll('#video-wrap iframe, .ymq_modal__content iframe');
+    for (var i = 0; i < iframes.length; i++) pauseYoutube(iframes[i]);
+  }, true);
+})();
+</script>
+```
+
+动态插入弹窗后**不用**再绑定。
 
 ## 要求
 
-- YouTube iframe 需带 `enablejsapi=1`，例如：
+- iframe 带 `enablejsapi=1`，例如：
   `https://www.youtube.com/embed/VIDEO_ID?enablejsapi=1`
-- 关闭按钮使用 `.ymq_modal__close`
+- 关闭按钮 class：`.ymq_modal__close`
 
 ## Demo
 
-打开 `demo/index.html` 查看效果。
+浏览器直接打开 `demo/index.html`。

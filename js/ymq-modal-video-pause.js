@@ -1,11 +1,21 @@
 /**
- * 动态生成的 YMQ 弹窗：点击 .ymq_modal__close 关闭时暂停其中的 YouTube 视频。
- * 事件委托，无需在插入 DOM 后重新绑定。
+ * 传统 H5：动态弹窗点击 .ymq_modal__close 时暂停 YouTube 视频
+ * 直接 <script src="..."> 引入即可，无需构建、无依赖
  */
 (function () {
-  'use strict';
+  function closest(el, selector) {
+    if (!el) return null;
+    if (el.closest) return el.closest(selector);
+    while (el && el.nodeType === 1) {
+      if (el.matches ? el.matches(selector) : el.msMatchesSelector && el.msMatchesSelector(selector)) {
+        return el;
+      }
+      el = el.parentElement || el.parentNode;
+    }
+    return null;
+  }
 
-  function pauseYoutubeIframe(iframe) {
+  function pauseYoutube(iframe) {
     if (!iframe || !iframe.contentWindow) return;
     try {
       iframe.contentWindow.postMessage(
@@ -18,17 +28,16 @@
   document.addEventListener(
     'click',
     function (e) {
-      var closeBtn = e.target.closest && e.target.closest('.ymq_modal__close');
+      var target = e.target || e.srcElement;
+      var closeBtn = closest(target, '.ymq_modal__close');
       if (!closeBtn) return;
 
-      var modal = closeBtn.closest('.ymqmodal-slide') || closeBtn.closest('.ymq_modal__container');
+      var modal = closest(closeBtn, '.ymqmodal-slide') || closest(closeBtn, '.ymq_modal__container');
       if (!modal) return;
 
-      var iframes = modal.querySelectorAll(
-        '#video-wrap iframe, .ymq_modal__content iframe, iframe[src*="youtube"]'
-      );
+      var iframes = modal.querySelectorAll('#video-wrap iframe, .ymq_modal__content iframe');
       for (var i = 0; i < iframes.length; i++) {
-        pauseYoutubeIframe(iframes[i]);
+        pauseYoutube(iframes[i]);
       }
     },
     true
