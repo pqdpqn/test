@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>YMQ Modal 关闭暂停视频 Demo</title>
+    <link rel="stylesheet" href="../css/ymq-modal-video.css" />
+    <style>
+      :root {
+        --bg: #1a1f24;
+        --surface: #243038;
+        --text: #f2f5f7;
+        --muted: #9aadb8;
+        --accent: #2f9e8f;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: "Segoe UI", "PingFang SC", sans-serif;
+        background:
+          radial-gradient(ellipse at 20% 0%, rgba(47, 158, 143, 0.22), transparent 50%),
+          radial-gradient(ellipse at 90% 20%, rgba(80, 120, 160, 0.18), transparent 45%),
+          var(--bg);
+        color: var(--text);
+        display: grid;
+        place-items: center;
+        padding: 24px;
+      }
+      .page {
+        width: min(640px, 100%);
+        text-align: center;
+      }
+      h1 {
+        margin: 0 0 8px;
+        font-weight: 650;
+        letter-spacing: 0.02em;
+      }
+      p {
+        margin: 0 0 24px;
+        color: var(--muted);
+        line-height: 1.5;
+      }
+      button.open-btn {
+        appearance: none;
+        border: 0;
+        border-radius: 10px;
+        padding: 12px 20px;
+        background: var(--accent);
+        color: #041512;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .ymqmodal-slide {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 1000;
+      }
+      .ymqmodal-slide.ymq-modal-open {
+        display: block;
+      }
+      .ymq_modal__overlay {
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.55);
+        display: grid;
+        place-items: center;
+        padding: 20px;
+      }
+      .ymq_modal__container {
+        background: var(--surface);
+        border-radius: 14px;
+        width: min(700px, 100%);
+        overflow: hidden;
+      }
+      .ymq_modal__header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 14px 16px;
+      }
+      .ymq_modal__title {
+        font-weight: 600;
+      }
+      .ymq_modal__close {
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+        cursor: pointer;
+        position: relative;
+        background: rgba(255, 255, 255, 0.08);
+      }
+      .ymq_modal__close::before,
+      .ymq_modal__close::after {
+        content: "";
+        position: absolute;
+        inset: 50% auto auto 50%;
+        width: 14px;
+        height: 2px;
+        background: var(--text);
+        transform: translate(-50%, -50%) rotate(45deg);
+      }
+      .ymq_modal__close::after {
+        transform: translate(-50%, -50%) rotate(-45deg);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <h1>关闭弹窗暂停视频</h1>
+      <p>传统 H5 示例：JS 动态插入弹窗，点右上角关闭后暂停 YouTube（iframe 需 enablejsapi=1）。</p>
+      <button class="open-btn" type="button" id="open-modal">打开视频弹窗</button>
+    </div>
+
+    <script src="../js/ymq-modal-video-pause.js"></script>
+    <script>
+      (function () {
+        var openBtn = document.getElementById('open-modal');
+
+        function closeModal(modal) {
+          if (!modal) return;
+          modal.classList.remove('ymq-modal-open');
+          modal.setAttribute('aria-hidden', 'true');
+        }
+
+        function openModal() {
+          // 模拟业务侧 JS 动态插入弹窗
+          var existing = document.getElementById('ymqmodal-15390bm');
+          if (existing) existing.remove();
+
+          var html =
+            '<div class="ymqmodal-slide ymq-modal-open" id="ymqmodal-15390bm" aria-hidden="false">' +
+            '  <div class="ymq_modal__overlay" tabindex="-1" data-ymqmodal-close>' +
+            '    <div class="ymq_modal__container" role="dialog" aria-modal="true" style="width:700px">' +
+            '      <header class="ymq_modal__header">' +
+            '        <div class="ymq_modal__header_container"><div class="ymq_modal__title">产品视频</div></div>' +
+            '        <div class="ymq_modal__close" data-ymqmodal-close aria-label="Close modal"></div>' +
+            '      </header>' +
+            '      <main class="ymq_modal__content">' +
+            '        <div id="video-wrap">' +
+            '          <iframe src="https://www.youtube.com/embed/bJbLRLyFqd4?enablejsapi=1" allowfullscreen></iframe>' +
+            '        </div>' +
+            '      </main>' +
+            '    </div>' +
+            '  </div>' +
+            '</div>';
+
+          document.body.insertAdjacentHTML('beforeend', html);
+
+          var modal = document.getElementById('ymqmodal-15390bm');
+          // 演示用：点击关闭控件时关闭弹窗（暂停逻辑由 ymq-modal-video-pause.js 负责）
+          modal.addEventListener('click', function (e) {
+            var closeTarget = e.target.closest('.ymq_modal__close, [data-ymqmodal-close]');
+            if (!closeTarget) return;
+            // 点遮罩空白处关闭；点容器内部不关（除关闭按钮）
+            if (
+              closeTarget.classList.contains('ymq_modal__overlay') &&
+              e.target.closest('.ymq_modal__container') &&
+              !e.target.closest('.ymq_modal__close')
+            ) {
+              return;
+            }
+            closeModal(modal);
+          });
+        }
+
+        openBtn.addEventListener('click', openModal);
+      })();
+    </script>
+  </body>
+</html>
